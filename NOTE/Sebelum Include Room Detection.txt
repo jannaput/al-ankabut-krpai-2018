@@ -1,0 +1,424 @@
+/*===============================================================GAZA ROBOTIK TEAM UNP============================================================================//
+                                                             Bismillah KRPAI Berkaki 2018
+                                                            BASITUNGKIN LABORATORY PROJECT
+                                                                  
+                                                                    This Version:
+                                                                  Al - Ankabut V2.0
+                                                                
+                                                                    Next Version:
+                                                                  BASITUNGKIN V 3.0
+                                                                    
+                                                      Gaza Robotic TEAM Universitas Negeri Padang
+                                                         BERKAKI !!! API PADAM PUNTUANG ANYUIK
+                                                          Code by Aldova Guswantri / 16130035
+//===============================================================GAZA ROBOTIK TEAM UNP============================================================================*/
+#include <LiquidCrystal.h>
+
+#define tampilsrf       0
+#define tampilflame     1
+#define tampilsharp     2
+#define tampilexe       3
+#define tampilgaris     4
+#define tampilUVkompas  5
+
+#define adaapi          6
+#define tidakadaapi     7                                                                                                                                                                                                                                                                                                                               
+#define padam           8
+
+#define berhenti        9
+#define takuruang       10
+#define jelajah         11
+
+#define start           189
+#define homeroom        190
+
+const byte trig_depan = 47;
+const byte echo_depan = 49;
+const byte trig_serki = 37;
+const byte echo_serki = 35;
+const byte trig_kanan = 51;
+const byte echo_kanan = 53;
+const byte trig_kiri = 43;
+const byte echo_kiri = 45;
+const byte trig_serka = 39;
+const byte echo_serka = 41;
+const byte SA_OK = 52;
+const byte tabaka = 50;
+const byte logictembak = 12;
+
+#define tagak                  111     
+#define kabalakang             113
+#define belokkasuok            114
+#define belokkakida            115
+#define putakasuok             116
+#define putakakida             117
+#define kamuko                 118
+#define siram                  121
+#define mailak                 122
+#define kalua                  123
+#define tembak                 124
+
+#define kosong 14
+#define cari   15
+
+const byte menubutton = 11;
+const byte sarine = A11;
+const byte UVtron = A15;
+const byte echopin[] = {49, 35, 53, 45, 41, 31};
+const byte trigpin[] = {47, 37, 51, 43, 39, 33};
+const byte flameApin[] = {A0, A1, A2, A3, A4, A5, A6, A7};
+const byte flameBpin[] = {48, 46, 44, 42, 40};
+const byte garispin[] = {A10, A9};
+const byte sharppin[] = {A12, A13, A14};
+
+unsigned int jarak, jarakdepan, jarakbelakang, jarakserka, jarakserki, jarakkanan, jarakkiri;
+unsigned int menustate = tampilsrf, perintah = berhenti, statusapi = tidakadaapi, adaboneka = 0, tidakadaboneka = 0;
+unsigned int butt, sharp1, sharp2, sharp3, suduik, flame1, flame2, flame3, UVvalue, alert, flamemidside, flamerightside, flameleftside, pintu;
+unsigned int flameD1, flameD2, flameD3, flameD4, flameD5, flameA1, flameA2, flameA3, flameA4, flameA5, flameA6, flameA7, flameA8;
+unsigned int garisdepan, garisbelakang;
+bool logic1, logic2, logic3, logic4, logic5;
+int ledState = LOW;
+unsigned long previousMillis = 0;
+const long interval = 500;
+unsigned long currentMillis;
+
+LiquidCrystal lcd (2, 3, 4, 5, 6, 7);
+
+void setup() {
+  inisialisasipin();
+}
+
+void loop(){
+  currentMillis = millis();
+  lcd.setCursor(1,0);
+  lcd.print(" ROBOTIC UNP");
+  bacogaris();
+  alert = analogRead(sarine);
+  if(alert>250){
+    perintah = takuruang;
+    digitalWrite(SA_OK, HIGH);  
+    }
+  if(digitalRead(menubutton) == 1){
+    while(digitalRead(menubutton) == 1){}
+    perintah = berhenti; 
+    digitalWrite(SA_OK, LOW);
+    }
+//if(checkstatus == kosong){kaluadarisitu();}
+//else{
+  if (perintah == takuruang && statusapi == tidakadaapi){
+    kaluaruangan();
+    }
+  else if (perintah == jelajah && statusapi == tidakadaapi){
+    navigasikanan();
+  }
+  else if (perintah == jelajah && statusapi == adaapi){
+    trackingapi();
+    indikatorapi();
+  }
+  else if (perintah == jelajah && statusapi == padam){
+    digitalWrite(tabaka, LOW);
+    digitalWrite(logictembak, LOW);
+    navigasikiri();
+  }
+  else kirim(tagak);
+    //}
+  }
+
+void inisialisasipin(){
+  pinMode(menubutton, INPUT);
+  pinMode(logictembak, OUTPUT);
+  Serial.begin(9600);
+  lcd.begin(16,2);
+  digitalWrite(logictembak, LOW);
+  pinMode(22, OUTPUT);
+  pinMode(24, OUTPUT);
+  pinMode(26, OUTPUT);
+  pinMode(28, OUTPUT);
+  pinMode(30, OUTPUT);
+
+  for (int i = 0; i < 6; i++) {
+    pinMode(trigpin[i], OUTPUT);
+    pinMode(echopin[i], INPUT);
+  }
+
+  for (int i = 0; i < 8; i++) {
+    pinMode(flameBpin[i], INPUT);
+  }
+
+  for (int i = 0; i < 5; i++) {
+    pinMode(flameApin[i], INPUT);
+  }
+  
+  for (int i = 0; i < 2; i++) {
+    pinMode(garispin[i], INPUT);
+  }
+
+  for (int i = 0; i < 3; i++) {
+    pinMode(sharppin[i], INPUT);
+  }
+}
+
+
+void bacojarak() {
+  for (int i = 0; i < 3; i++) {
+    pinMode(sharppin[i], INPUT);
+    float sv = analogRead(sharppin[i]) * 0.0048828125;
+    int jaraksharp = 13 * pow(sv, -1);
+    if (i == 0) {
+      sharp1 = jaraksharp;
+    }
+    else if (i == 1) {
+      sharp2 = jaraksharp;
+    }
+    else {sharp3 = jaraksharp;
+  }
+  ult(echo_depan, trig_depan);
+  jarakdepan = jarak;
+  ult(echo_kanan, trig_kanan);
+  jarakkanan = jarak;
+  ult(echo_kiri, trig_kiri);
+  jarakkiri = jarak;
+  ult(echo_serka, trig_serka);
+  jarakserka = jarak;
+  ult(echo_serki, trig_serki);
+  jarakserki = jarak;
+ }
+}
+
+void bacoapi() {
+  UVvalue = analogRead(UVtron);
+  if (UVvalue < 20) {
+    statusapi = adaapi;
+  }
+}
+
+void bacoflame() {
+  flameA1 = analogRead(A0);
+  flameA2 = analogRead(A1);
+  flameA3 = analogRead(A2);
+  flameA4 = analogRead(A3);
+  flameA5 = analogRead(A4);
+  flameA6 = analogRead(A5);
+  flameA7 = analogRead(A6);
+  flameA8 = analogRead(A7);
+  flameD1 = digitalRead(48);
+  flameD2 = digitalRead(46);
+  flameD3 = digitalRead(44);
+  flameD4 = digitalRead(42);
+  flameD5 = digitalRead(40);
+}
+
+void bacogaris() {
+  garisbelakang = analogRead(A10);
+  garisdepan = analogRead(A9);
+}
+
+
+void kaluaruangan() {
+  bacoapi();
+  bacogaris();
+  if(garisbelakang > 800){
+    perintah = jelajah ; 
+    }
+  bacojarak();
+  if (jarakkanan > 25) {
+      if (jarakserki < 12) {
+      kirim(putakasuok);
+      }
+      else if (jarakserka < 12) {
+      kirim(putakakida);
+      }
+      else kirim(belokkasuok);
+  }
+  else if ((sharp1 > 2 && sharp1 < 10) || (sharp2 > 2 && sharp2 < 10) || (sharp3 > 2 && sharp3 < 10)){
+    for(int c=0; c<10; c++){
+      ult(echo_depan,trig_depan);
+      jarakdepan = jarak;
+      if(jarakdepan>25){adaboneka +=1;}
+      else{tidakadaboneka +=1;}
+      }
+    if (adaboneka > tidakadaboneka){ 
+      kirim (mailak);
+      }
+    else {
+      kirim(putakakida);
+      }
+      adaboneka = 0;
+      tidakadaboneka = 0;
+    }
+  else if (jarakdepan > 20){
+    if (jarakserki < 12) {
+      kirim(belokkasuok);
+      }
+  else if (jarakserka < 12) {
+      kirim(belokkakida);
+      }
+  else kirim(kamuko);
+    }
+  else {
+    kirim(putakakida);
+    } 
+  }
+
+void navigasikanan() {
+  bacoapi();
+  bacojarak();
+  if (jarakkanan > 25) {
+      if (jarakserki < 15) {
+      kirim(putakasuok);
+      }
+      else if (jarakserka < 15) {
+      kirim(putakakida);
+      }
+      else kirim(belokkasuok);
+  }
+  else if ((sharp1 > 2 && sharp1 < 10) || (sharp2 > 2 && sharp2 < 10) || (sharp3 > 2 && sharp3 < 10)){
+    for(int c=0; c<10; c++){
+      ult(echo_depan,trig_depan);
+      jarakdepan = jarak;
+      if(jarakdepan>25){adaboneka +=1;}
+      else{tidakadaboneka +=1;}
+      }
+    if (adaboneka > tidakadaboneka){ 
+      kirim (mailak);
+      }
+    else {
+      kirim(putakakida);
+      }
+      adaboneka = 0;
+      tidakadaboneka = 0;
+    }
+  else if (jarakdepan > 20){
+    if (jarakserki < 12) {
+      kirim(belokkasuok);
+      }
+  else if (jarakserka < 12) {
+      kirim(belokkakida);
+      }
+  else kirim(kamuko);
+    }
+  else {
+    kirim(putakakida);
+    } 
+}
+
+void navigasikiri(){
+  bacojarak();
+  if (jarakkiri > 25) {
+      if (jarakserki < 15) {
+      kirim(putakasuok);
+      }
+      else if (jarakserka < 15) {
+      kirim(putakakida);
+      }
+      else kirim(belokkakida);
+  }
+  else if ((sharp1 > 2 && sharp1 < 10) || (sharp2 > 2 && sharp2 < 10) || (sharp3 > 2 && sharp3 < 10)){
+    for(int c=0; c<10; c++){
+      ult(echo_depan,trig_depan);
+      jarakdepan = jarak;
+      if(jarakdepan>25){adaboneka +=1;}
+      else{tidakadaboneka +=1;}
+      }
+    if (adaboneka > tidakadaboneka){ 
+      kirim (mailak);
+      }
+    else {
+      kirim(putakasuok);
+      }
+      adaboneka = 0;
+      tidakadaboneka = 0;
+    }
+  else if (jarakdepan > 20){
+    if (jarakserki < 12) {
+      kirim(belokkasuok);
+      }
+  else if (jarakserka < 12) {
+      kirim(belokkakida);
+      }
+  else kirim(kamuko);
+    }
+  else {
+    kirim(putakasuok);
+    } 
+}
+
+void trackingapi(){
+  bacoflame();
+  bacojarak();
+  if (flameA3 > 100 || flameA4 > 100 || flameA5 > 100 || flameA6 > 100 || flameD2 == 1 || flameD3 == 1 || flameD4 == 1){
+    if((sharp1 > 2 && sharp1 < 12) || (sharp2 > 2 && sharp2 < 12) || (sharp3 > 2 && sharp3 < 12)){
+    digitalWrite(logictembak, HIGH);
+    kirim(tagak);
+    delay(2000);
+    bacoapi();
+    delay(3000);
+    if(UVvalue>50){
+      statusapi = padam;
+      kirim(mailak);
+      delay(500);
+      }
+    }
+    else {
+    flamemidside = flameA4 + flameA5 ;
+    flameleftside = flameA3 + flameA4 ;
+    flamerightside = flameA5 + flameA6 ;
+    if (flamemidside > flamerightside && flamemidside > flameleftside){kirim(kamuko);}
+    else if(flamerightside > flameleftside){kirim(belokkasuok);}
+    else kirim(belokkakida);
+      }
+    }
+  else navigasikanan();
+}
+
+void ult(const unsigned int echoPin, const unsigned int trigPin) {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  long lamobunyi = pulseIn(echoPin, HIGH);
+  jarak = (lamobunyi / 2) * 0.03448;
+}
+
+void kirim(const byte suruah){
+  if(suruah == tagak){logic1 = LOW; logic2 = LOW; logic3 = LOW; logic4 = LOW; logic5 = LOW;}
+  else if(suruah == kabalakang){logic1 = LOW; logic2 = LOW; logic3 = LOW; logic4 = LOW; logic5 = HIGH;}
+  else if(suruah == belokkasuok){logic1 = LOW; logic2 = LOW; logic3 = LOW; logic4 = HIGH; logic5 = LOW;}
+  else if(suruah == belokkakida){logic1 = LOW; logic2 = LOW; logic3 = LOW; logic4 = HIGH; logic5 = HIGH;}
+  else if(suruah == putakasuok){logic1 = LOW; logic2 = LOW; logic3 = HIGH; logic4 = LOW; logic5 = LOW;}
+  else if(suruah == putakakida){logic1 = LOW; logic2 = LOW; logic3 = HIGH; logic4 = LOW; logic5 = HIGH;}
+  else if(suruah == kamuko){logic1 = LOW; logic2 = LOW; logic3 = HIGH; logic4 = HIGH; logic5 = LOW;}
+  else if(suruah == tembak){logic1 = LOW; logic2 = HIGH; logic3 = LOW; logic4 = LOW; logic5 = HIGH;}
+  else if(suruah == mailak){logic1 = LOW; logic2 = HIGH; logic3 = LOW; logic4 = HIGH; logic5 = LOW;}
+  else if(suruah == kalua){logic1 = LOW; logic2 = HIGH; logic3 = LOW; logic4 = HIGH; logic5 = HIGH;}
+  digitalWrite(22, logic1);
+  digitalWrite(24, logic2);
+  digitalWrite(26, logic3);
+  digitalWrite(28, logic4);
+  digitalWrite(30, logic5);
+  }
+
+void indikatorapi() {
+  if (currentMillis - previousMillis >= interval) {
+    previousMillis = currentMillis;
+    if (ledState == LOW) {
+      ledState = HIGH;
+    } else {
+      ledState = LOW;
+    }
+    digitalWrite(tabaka, ledState);
+  }
+}
+
+void roomdetection(){
+  bacogaris();
+  if(garisbelakang>900){
+  while(garisbelakang>900){bacogaris();}
+  delay(1000);
+  pintu += 1;
+  kirim(tembak);
+  delay(500);
+  }
+  if (pintu > homeroom){}
+  }

@@ -1,0 +1,10 @@
+22 = serbel kiri
+24 = kiri
+26 = serdep kiri
+28 = kanan
+30 = serbel kanan
+32 = serdep kanan
+34 = belakang
+36 = depan
+
+

@@ -1,0 +1,18 @@
+void bacoperintah(){
+logic1 = digitalRead(22);
+logic2 = digitalRead(24);
+logic3 = digitalRead(26);
+logic4 = digitalRead(28);
+logic5 = digitalRead(30);
+if (logic1 == 0, logic2 == 0, logic3 == 0, logic4 == 0, logic5 == 0){command = suruahkamuko;}
+else (logic1 == 0, logic2 == 0, logic3 == 0, logic4 == 0, logic5 == 1){command = suruahkabalakang;}
+else (logic1 == 0, logic2 == 0, logic3 == 0, logic4 == 1, logic5 == 0){command = suruahbelokkasuok;}
+else (logic1 == 0, logic2 == 0, logic3 == 0, logic4 == 1, logic5 == 1){command = suruahbelokkakida;}
+else (logic1 == 0, logic2 == 0, logic3 == 1, logic4 == 0, logic5 == 0){command = suruahputakasuok;}
+else (logic1 == 0, logic2 == 0, logic3 == 1, logic4 == 0, logic5 == 1){command = suruahputakakida;}
+else (logic1 == 0, logic2 == 0, logic3 == 1, logic4 == 1, logic5 == 0){command = suruahtagak;}
+else (logic1 == 0, logic2 == 0, logic3 == 1, logic4 == 1, logic5 == 1){command = suruahtembak;}
+else (logic1 == 0, logic2 == 1, logic3 == 0, logic4 == 0, logic5 == 0){command = suruahmailak;}
+else (logic1 == 0, logic2 == 1, logic3 == 0, logic4 == 0, logic5 == 1){command = ;}
+}
+

@@ -1,0 +1,10 @@
+din2		//kaki 1, 2
+din3 			//kaki 3, 4
+
+kaki11, kaki31 posisi semakin kecil , semakin kedepan
+kaki12, kaki32 posisi semakin kecil , semakin naik
+kaki13, kaki33 posisi semakin kecil , semakin kedalam
+
+kaki21, kaki41 posisi semakin kecil , semakin kebelakang
+kaki22, kaki42 posisi semakin kecil , semakin naik
+kaki23, kaki43 posisi semakin kecil , semakin kedalam

@@ -1,0 +1,29 @@
+#define home
+
+unsigned int pintu = takapuang;
+
+void roomdetection(){
+bacogaris();
+if(garisbalakang>900){
+while(garisbalakang>900){bacogaris();}
+pintu += 1;
+}
+if (pintu > home){bacoapi();}//includkan mundur dalam algoritma baco api
+}
+
+void returndetection(){
+bacogaris();
+if(garisdepan>900){
+while(garisdepan>900){bacogaris();}
+pintu -=1;
+//includkan mundur dari pintu dalam while ini
+}
+if (pintu==home){
+bacogaris();
+while(garisbelakang>900){
+kirim(kamuko);
+bacogaris();}
+kirim(tagak);
+}
+}
+

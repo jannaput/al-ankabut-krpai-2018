@@ -1,0 +1,10 @@
+pertama : gunakan kabel logic baru untuk interupt (v)
+kedua : perbaiki driver semprot                   (v)
+ketiga : masukan program navigasi ruangan 	  (otw)
+
+letakkan diluar loop untuk interupt jika ada ruangan
+counter waktu tertentu untuk detect 
+	if ada masuk tracking api
+	else keluar ruangan 
+
+keempat perbaiki pembacaan sensor garis apabila ada miss (otw)

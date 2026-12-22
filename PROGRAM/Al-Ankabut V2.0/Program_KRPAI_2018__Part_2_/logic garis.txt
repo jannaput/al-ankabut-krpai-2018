@@ -1,0 +1,2 @@
+3,4,5 = merah, coklat, hitam
+35, 37, 39

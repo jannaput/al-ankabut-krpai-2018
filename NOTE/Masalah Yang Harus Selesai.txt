@@ -1,0 +1,31 @@
+-Servo Ikua 9 dan 12 respon lambek
+
+
+
+NOTE:
+
+Kompas : Orange = SCL 
+	 Kuning = SDA
+
+LCD : Putih = D7 = 8
+      Ungu = D6 = 9
+      Biru = D5 = 10
+      Hijau = D4 = 11
+      Kuning = EN = 12
+      Orange = RS = 13
+
+SRF Kepala: Abu-abu = Echo_depan = 49 
+	    Ungu = Trig_depan = 47
+	    Putiah = Echo_kanan = 51
+	    Hitam = Trig_kanan = 53
+	    Biru = Echo_kiri = 45
+	    Hijau = Trig_kiri = 43
+
+Button = Coklat = 7
+
+SRF Serong Coklat = Echo_Serka = 37
+	   Merah = Trig_serka = 35
+	   Orange = Echo_Serki = 39
+	   Kuning = Trig_serki = 41
+
+ 
