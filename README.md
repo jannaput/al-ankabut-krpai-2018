@@ -41,21 +41,6 @@ NOTE/                      development notes: problems to solve, movement tuning
 
 Several folders contain near-duplicate versions of the same sketch. They are kept on purpose to show how the program evolved.
 
-## Not included
-
-- Team photos and competition proposals (personal data of team members)
-- Third-party reference papers
-- CAD backup, lock, and temporary files
-
-## Team
-
-Developed by the UKRO KM UNP KRPAI team, 2018.
-
-- _Team members and roles: to be added_
-- **My role:** _to be added_
-
-Third-party libraries included in the folders (e.g. `DynamixelSerial`, `TPA81`) belong to their original authors.
-
 ## Relation to my current interests
 
 The TPA81 thermal array used here for flame localisation was my first contact with **thermal sensing on a mobile robot**. My current research interest extends this to thermal–RGB camera fusion for victim detection in search-and-rescue robots (see [checkboard-calibration](https://github.com/jannaput/checkboard-calibration)).
