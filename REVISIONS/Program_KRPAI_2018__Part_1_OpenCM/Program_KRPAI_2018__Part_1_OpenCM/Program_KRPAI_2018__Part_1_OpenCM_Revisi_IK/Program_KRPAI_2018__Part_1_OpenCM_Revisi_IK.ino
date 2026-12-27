@@ -1,17 +1,4 @@
-  /*===============================================================GAZA ROBOTIK TEAM UNP============================================================================//
-                                                             Bismillah KRPAI Berkaki 2018
-                                                                BASITUNGKIN LABORATORY
-                                                                JAN DIESEK PRODUCTION
-                                                                
-                                                                    This Version:
-                                                                  Al - Ankabut V2.0
-                                                                
-                                                                    Next Version:
-                                                                  BASITUNGKIN V 3.0
-                                                                    
-                                              UNIT KEGIATAN ROBOTIKA DAN OTOMASI UNIVERSITAS NEGERI PADANG
-                                                         BERKAKI !!! API PADAM PUNTUANG ANYUIK
-                                                          Code by Aldova Guswantri / 16130035
+
 //===============================================================GAZA ROBOTIK TEAM UNP============================================================================*/
 
 const int in1 = 0;
