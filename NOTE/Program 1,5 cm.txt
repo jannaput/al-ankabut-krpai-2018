@@ -1,16 +1,4 @@
-/*===============================================================GAZA ROBOTIK TEAM UNP============================================================================//
-                                                             Bismillah KRPAI Berkaki 2018
-                                                            BASITUNGKIN LABORATORY PROJECT
-                                                                  
-                                                                    This Version:
-                                                                  Al - Ankabut V2.0
-                                                                
-                                                                    Next Version:
-                                                                  BASITUNGKIN V 3.0
-                                                                    
-                                                      Gaza Robotic TEAM Universitas Negeri Padang
-                                                         BERKAKI !!! API PADAM PUNTUANG ANYUIK
-                                                          Code by Aldova Guswantri / 16130035
+
 //===============================================================GAZA ROBOTIK TEAM UNP============================================================================*/
 #include "DynamixelSerial3.h"
 #include "DynamixelSerial1.h"
